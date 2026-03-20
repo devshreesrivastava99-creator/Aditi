@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Nainaa 🌙✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #ff6aa7; --soft: #ffddee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; color: #fff; font-family: Poppins, system-ui; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  
+  .stars { position: fixed; inset: 0; z-index: 0; background: url('https://www.transparenttextures.com/patterns/stardust.png') repeat center; animation: pan 240s linear infinite; filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.05)); }
+  @keyframes pan { from { background-position: 0 0; } to { background-position: -8000px 4000px; } }
+  
+  .moon { position: fixed; right: 6%; top: 40px; z-index: 1; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #ddd, #bdbdbd 60%, rgba(0, 0, 0, 0.15)); box-shadow: 0 0 60px rgba(255, 255, 255, 0.12); }
+  
+  header { position: relative; z-index: 2; padding: 56px 20px 20px; text-align: center; max-width: 800px; margin: 0 auto; }
+  .headline { font-family: 'Great Vibes', cursive; font-size: 48px; color: var(--soft); text-shadow: 0 0 10px rgba(168, 91, 255, 0.25); }
+  .sub { margin-top: 6px; color: #f3d7e4; opacity: 0.9; font-size: 14px; }
+  
+  .center-row { position: relative; z-index: 2; display: flex; gap: 36px; align-items: center; justify-content: center; padding: 28px 20px; flex-wrap: wrap; }
+  
+  .disc-wrap { width: 260px; height: 260px; display: flex; align-items: center; justify-content: center; }
+  .disc { width: 200px; height: 200px; border-radius: 50%; background: center/cover no-repeat url('https://i.ibb.co/tpxyG7MB/IMG-20250917-025203-339.jpg'); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); position: relative; }
+  .spin-on { animation: spin 12s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  
+  .lyrics-box { width: 420px; max-width: 84vw; min-height: 220px; padding: 18px; border-radius: 12px; background: rgba(0,0,0,0.3); color: var(--soft); font-family: 'Great Vibes'; font-size: 24px; text-align: center; }
+  .lyrics-line { opacity: 0; display: none; transition: 0.5s; margin: 10px 0; }
+  .lyrics-line.show { opacity: 1; display: block; }
+
+  .btn { background: linear-gradient(90deg, var(--accent), #a85bff); color: #fff; border: none; padding: 12px 24px; border-radius: 25px; cursor: pointer; font-weight: 600; margin-top: 15px; }
+
+  .gallery { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 34px auto; z-index: 2; position: relative; }
+  .gallery img { width: 140px; height: 180px; object-fit: cover; border-radius: 14px; transition: 0.3s; }
+  .gallery img:hover { transform: scale(1.1); }
+
+  .note-wrap { max-width: 900px; margin: 40px auto; padding: 20px; z-index: 2; position: relative; }
+  .note-inner { background: rgba(255,255,255,0.05); padding: 30px; border-radius: 15px; font-family: 'Dancing Script'; font-size: 22px; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <header>
+    <h1 class="headline">Happy Birthday, Nainaa</h1>
+    <div class="sub">Click anywhere to start the magic ✨</div>
+  </header>
+
+  <audio id="player" loop>
+    <source src="https://files.catbox.moe/gubb69.mp3" type="audio/mp3">
+  </audio>
+
+  <main>
+    <section class="center-row">
+      <div style="text-align:center;">
+        <div class="disc-wrap">
+          <div id="disc" class="disc"></div>
+        </div>
+        <button id="playBtn" class="btn">Play Music 🎵</button>
+      </div>
+      <div class="lyrics-box">
+        <div id="lyricsContainer"></div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <img src="https://i.ibb.co/tpxyG7MB/IMG-20250917-025203-339.jpg">
+      <img src="https://i.ibb.co/Fqn77x21/IMG-20250917-025151-929.jpg">
+      <img src="https://i.ibb.co/8DVnhCvZ/Screenshot-20250423-164242-Instagram-1.png">
+    </section>
+
+    <section class="note-wrap">
+      <div class="note-inner">
+        <p>Dearest Nainaa, <br><br> As the stars twinkle and the moon shines, I wanted to send you a message filled with all the warmth and joy you bring into my life... <br><br> Love, Dushttt</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const lyricsData = [
+      { t: 0, text: "Khuda..." }, { t: 3.2, text: "Sajde mein yoon hi jhukta hoon" },
+      { t: 7.1, text: "Tum pe hi aake rukta hoon" }, { t: 11.2, text: "Kya yeh sabko hota hai?" },
+      { t: 15.1, text: "Humko kya lena hai sabse" }, { t: 19, text: "Tum se hi sab baatein ab se" },
+      { t: 22.9, text: "Ban gaye ho tum meri dua" }, { t: 26.6, text: "Khuda jaane ke main fida hoon" },
+      { t: 30.4, text: "Khuda jaane main mit gaya" }, { t: 34.5, text: "Khuda jaane yeh kyun hua hai" },
+      { t: 38.3, text: "Ki ban gaye ho tum mere Khuda" }
+    ];
+
+    const player = document.getElementById('player');
+    const playBtn = document.getElementById('playBtn');
+    const disc = document.getElementById('disc');
+    const container = document.getElementById('lyricsContainer');
+
+    // Create lyrics
+    lyricsData.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'lyrics-line';
+      div.innerText = item.text;
+      container.appendChild(div);
+    });
+    const lines = document.querySelectorAll('.lyrics-line');
+
+    function togglePlay() {
+      if (player.paused) {
+        player.play();
+        playBtn.innerText = "Pause Music";
+        disc.classList.add('spin-on');
+      } else {
+        player.pause();
+        playBtn.innerText = "Play Music";
+        disc.classList.remove('spin-on');
+      }
+    }
+
+    // "Force Play" on first click
+    document.body.addEventListener('click', () => {
+        if (player.paused) togglePlay();
+    }, { once: true });
+
+    playBtn.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent body click from double-triggering
+        togglePlay();
+    });
+
+    player.addEventListener('timeupdate', () => {
+      const cur = player.currentTime;
+      let activeIdx = -1;
+      lyricsData.forEach((item, i) => { if (cur >= item.t) activeIdx = i; });
+      lines.forEach((l, i) => { l.classList.toggle('show', i === activeIdx); });
+    });
+  </script>
+</body>
+</html>
